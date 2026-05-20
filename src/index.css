@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────
+   CSS CUSTOM PROPERTIES — The Physicist's Notebook palette
+   ─────────────────────────────────────────────────────────────────*/
+:root {
+  --paper-cream:      #F5EFE0;
+  --paper-cream-deep: #EBE3D0;
+  --ink-primary:      #1A2438;
+  --ink-secondary:    #4A5568;
+  --ink-light:        #8B96A8;
+  --pen-red:          #B91C1C;
+  --highlighter:      #F4D03F;
+  --cover-blue:       #1B2845;
+  --cover-blue-ink:   #F5EFE0;
+  --coffee-stain:     #8B7355;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom fountain pen cursor ──────────────────────────────────*/
+body, button, a, [role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M 14,1 L 18,5 L 6,17 L 1,19 L 3,14 Z' fill='%231A2438' fill-opacity='0.88'/%3E%3Cline x1='6' y1='17' x2='3' y2='14' stroke='%23F5EFE0' stroke-width='0.8'/%3E%3Ccircle cx='1.5' cy='18.5' r='0.8' fill='%231A2438'/%3E%3C/svg%3E") 1 18, auto;
+}
+
+input, textarea, select {
+  cursor: text;
+}
+
+input[type="range"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M 14,1 L 18,5 L 6,17 L 1,19 L 3,14 Z' fill='%231A2438' fill-opacity='0.88'/%3E%3Cline x1='6' y1='17' x2='3' y2='14' stroke='%23F5EFE0' stroke-width='0.8'/%3E%3Ccircle cx='1.5' cy='18.5' r='0.8' fill='%231A2438'/%3E%3C/svg%3E") 1 18, pointer;
+}
+
+/* ── Paper background ────────────────────────────────────────────*/
+/* Dominant background: warm aged cream with graph-paper grid and corner vignette */
+body {
+  margin: 0;
+  background-color: var(--paper-cream);
+  background-image:
+    /* Corner vignette — edges slightly darker, like an aged page */
+    radial-gradient(ellipse at center, transparent 42%, rgba(139, 114, 80, 0.07) 100%),
+    /* Horizontal quad-rule lines every 32px at 4% opacity */
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 31px,
+      rgba(26, 36, 56, 0.04) 31px,
+      rgba(26, 36, 56, 0.04) 32px
+    ),
+    /* Vertical quad-rule lines every 32px at 4% opacity */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(26, 36, 56, 0.04) 31px,
+      rgba(26, 36, 56, 0.04) 32px
+    );
+}
+
+/* Paper noise texture — SVG fractal noise at 7% opacity */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ── KaTeX overrides — ink colours on paper ──────────────────────*/
+.katex { color: var(--ink-primary); font-size: 1.1em; }
+.katex-display { color: var(--ink-primary); }
+
+/* ── Serif optical sizing for display headings ───────────────────*/
+.font-serif, .font-display {
+  font-optical-sizing: auto;
+}
+h1.font-serif, h2.font-serif, .text-display {
+  font-variation-settings: "opsz" 40;
+  letter-spacing: -0.018em;
+}
+
+/* ── Panel utilities — paper-deep inset cards ────────────────────*/
+@layer utilities {
+  .shadow-panel {
+    box-shadow:
+      inset 0 1px 0 rgba(26, 36, 56, 0.06),
+      inset 0 -1px 0 rgba(26, 36, 56, 0.12),
+      0 1px 3px rgba(26, 36, 56, 0.08);
+  }
+  .shadow-panel-sm {
+    box-shadow:
+      inset 0 1px 0 rgba(26, 36, 56, 0.04),
+      inset 0 -1px 0 rgba(26, 36, 56, 0.08);
+  }
+  /* Paper-deep card — used for panels inset into the page */
+  .bg-panel {
+    background: var(--paper-cream-deep);
+  }
+  .bg-panel-dark {
+    background: #E3DAC5;
+  }
+  /* Handwritten underline SVG treatment for important inline text */
+  .underline-hand {
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--ink-primary);
+    padding-bottom: 1px;
+  }
+  /* Highlighter mark — used behind key terms */
+  .highlight-mark {
+    background: rgba(244, 208, 63, 0.38);
+    padding: 0 2px;
+    border-radius: 1px;
+  }
+}
+
+/* ── Range input — ink aesthetic ─────────────────────────────────*/
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(26, 36, 56, 0.12);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  border: none;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: rgba(26, 36, 56, 0.2);
+  border-radius: 9999px;
+}
+
+/* ── SVG layer fade-in — used by Layer.tsx ───────────────────────*/
+@keyframes layerFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Utilities ───────────────────────────────────────────────────*/
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Cover-blue sections (nav, footer) override paper body bg ────*/
+.cover-surface {
+  background: var(--cover-blue) !important;
+  color: var(--cover-blue-ink) !important;
+}
+
+/* ── Taped-in panel treatment (washi tape corners) ───────────────*/
+.taped-panel {
+  position: relative;
+}
+
+/* ── Equation box with pen-drawn border ──────────────────────────*/
+.equation-box {
+  background: #FAF6EE;
+  border: 1.5px solid rgba(26, 36, 56, 0.45);
+  border-radius: 2px;
+  padding: 16px 20px;
+  position: relative;
+}
+
+/* ── Handwriting font utility ────────────────────────────────────*/
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* ── Page-turn perspective container ─────────────────────────────*/
+.page-turn-container {
+  perspective: 1200px;
+}
